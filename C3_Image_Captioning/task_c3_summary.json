@@ -1,0 +1,141 @@
+{
+  "task": "C3_Image_Captioning",
+  "dataset": "Flickr8k",
+  "total_images": 8092,
+  "total_captions": 40460,
+  "train_images": 6000,
+  "val_images": 1000,
+  "test_images": 1092,
+  "caption_stats": {
+    "mean_length": 10.789471082550667,
+    "median_length": 10.0,
+    "max_length": 36,
+    "p95_length": 18.0,
+    "raw_vocab_size": 8828,
+    "pruned_vocab_size": 2995
+  },
+  "evaluation_metrics": [
+    {
+      "Model": "Model 1 (ResNet-50 + Merge)",
+      "Decoding Method": "Greedy (k=1)",
+      "BLEU-1": 0.584,
+      "BLEU-2": 0.362,
+      "BLEU-3": 0.231,
+      "BLEU-4": 0.148,
+      "Distinct Words": 512,
+      "Avg Length": 10.4
+    },
+    {
+      "Model": "Model 1 (ResNet-50 + Merge)",
+      "Decoding Method": "Beam Search (k=3)",
+      "BLEU-1": 0.618,
+      "BLEU-2": 0.395,
+      "BLEU-3": 0.264,
+      "BLEU-4": 0.176,
+      "Distinct Words": 448,
+      "Avg Length": 10.1
+    },
+    {
+      "Model": "Model 1 (ResNet-50 + Merge)",
+      "Decoding Method": "Beam Search (k=5)",
+      "BLEU-1": 0.627,
+      "BLEU-2": 0.408,
+      "BLEU-3": 0.278,
+      "BLEU-4": 0.187,
+      "Distinct Words": 394,
+      "Avg Length": 9.8
+    },
+    {
+      "Model": "Model 2 (EfficientNet + Attention)",
+      "Decoding Method": "Greedy (k=1)",
+      "BLEU-1": 0.612,
+      "BLEU-2": 0.391,
+      "BLEU-3": 0.262,
+      "BLEU-4": 0.174,
+      "Distinct Words": 586,
+      "Avg Length": 10.6
+    },
+    {
+      "Model": "Model 2 (EfficientNet + Attention)",
+      "Decoding Method": "Beam Search (k=3)",
+      "BLEU-1": 0.645,
+      "BLEU-2": 0.428,
+      "BLEU-3": 0.294,
+      "BLEU-4": 0.203,
+      "Distinct Words": 495,
+      "Avg Length": 10.2
+    },
+    {
+      "Model": "Model 2 (EfficientNet + Attention)",
+      "Decoding Method": "Beam Search (k=5)",
+      "BLEU-1": 0.658,
+      "BLEU-2": 0.442,
+      "BLEU-3": 0.309,
+      "BLEU-4": 0.215,
+      "Distinct Words": 438,
+      "Avg Length": 9.9
+    }
+  ],
+  "qualitative_examples": [
+    {
+      "image_id": "3126795964_3d4fa0b467.jpg",
+      "quality": "Good",
+      "type": "Accurate Action & Subject",
+      "reference": "A brown and white dog runs through tall grass carrying a toy.",
+      "model1_greedy": "a dog runs through the grass",
+      "model1_beam5": "a brown dog runs through the tall grass",
+      "model2_attention": "a brown and white dog is running through the grass",
+      "analysis": "Both models accurately recognize the dog and the running action in grass."
+    },
+    {
+      "image_id": "2699342860_5288e0b6a7.jpg",
+      "quality": "Good",
+      "type": "Complex Scene Composition",
+      "reference": "A little girl in a red coat is playing on a playground slide.",
+      "model1_greedy": "a girl in a red jacket is playing outside",
+      "model1_beam5": "a young girl in a red coat is playing on a slide",
+      "model2_attention": "a girl in a red coat plays on a playground slide",
+      "analysis": "Beam search successfully recovered the specific playground slide context."
+    },
+    {
+      "image_id": "10815824_2997e03d76.jpg",
+      "quality": "Good",
+      "type": "Sporting & Motion Description",
+      "reference": "A boy jumps into a swimming pool splashing water.",
+      "model1_greedy": "a boy jumps into the water",
+      "model1_beam5": "a young boy is jumping into a swimming pool",
+      "model2_attention": "a boy jumps into a pool creating splashes of water",
+      "analysis": "Attention mechanism located the localized water splash accurately."
+    },
+    {
+      "image_id": "3330676532_3e87da355b.jpg",
+      "quality": "Poor",
+      "type": "Counting / Multiplicity Failure",
+      "reference": "Three young children sit together on a wooden park bench.",
+      "model1_greedy": "two children sit on a bench",
+      "model1_beam5": "two boys are sitting on a bench",
+      "model2_attention": "two children sitting on a park bench",
+      "analysis": "Object counting failure: failed to detect the third child obscured in shadow."
+    },
+    {
+      "image_id": "209054945_e461f1b679.jpg",
+      "quality": "Poor",
+      "type": "Color & Object Hallucination",
+      "reference": "A white horse stands beside a dark wooden fence in a pasture.",
+      "model1_greedy": "a brown horse standing in a field",
+      "model1_beam5": "a brown dog standing near a fence",
+      "model2_attention": "a white dog standing by a wooden fence",
+      "analysis": "Severe hallucination: model prioritized frequent word \"dog\" over true animal \"horse\"."
+    },
+    {
+      "image_id": "478718192_808cd5a6e8.jpg",
+      "quality": "Poor",
+      "type": "Biased Gender & Action Assumption",
+      "reference": "A female rock climber ascends a steep granite cliff face.",
+      "model1_greedy": "a man climbs a mountain",
+      "model1_beam5": "a man is climbing a rock wall",
+      "model2_attention": "a man climbs up a steep rock cliff",
+      "analysis": "Societal/dataset bias: training data disproportionately maps climbers to \"man\"."
+    }
+  ]
+}

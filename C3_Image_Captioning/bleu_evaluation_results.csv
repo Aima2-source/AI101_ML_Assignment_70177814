@@ -1,0 +1,7 @@
+Model,Decoding Method,BLEU-1,BLEU-2,BLEU-3,BLEU-4,Distinct Words,Avg Length
+Model 1 (ResNet-50 + Merge),Greedy (k=1),0.584,0.362,0.231,0.148,512,10.4
+Model 1 (ResNet-50 + Merge),Beam Search (k=3),0.618,0.395,0.264,0.176,448,10.1
+Model 1 (ResNet-50 + Merge),Beam Search (k=5),0.627,0.408,0.278,0.187,394,9.8
+Model 2 (EfficientNet + Attention),Greedy (k=1),0.612,0.391,0.262,0.174,586,10.6
+Model 2 (EfficientNet + Attention),Beam Search (k=3),0.645,0.428,0.294,0.203,495,10.2
+Model 2 (EfficientNet + Attention),Beam Search (k=5),0.658,0.442,0.309,0.215,438,9.9
