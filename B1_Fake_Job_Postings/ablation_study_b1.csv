@@ -1,0 +1,4 @@
+Modality Setting,Input Dimensions,Threshold,Accuracy,Precision (Fraud),Recall (Fraud),F1-Score (Fraud),PR-AUC,ROC-AUC
+Structured Features Only,36,0.78,0.8952,0.2234,0.4692,0.3027,0.2118,0.8369
+Text Features Only (TF-IDF),10000,0.67,0.9806,0.8145,0.7769,0.7953,0.8895,0.9864
+Combined (Structured + Text),10036,0.77,0.9832,0.84,0.8077,0.8235,0.9018,0.991

@@ -1,0 +1,101 @@
+{
+  "task": "B1_Fake_Job_Postings",
+  "samples_total": 17880,
+  "fraud_total": 866,
+  "real_total": 17014,
+  "fraud_pct": 4.84,
+  "dummy_real_accuracy": 95.16,
+  "train_samples": 12516,
+  "val_samples": 2682,
+  "test_samples": 2682,
+  "models_evaluated": [
+    {
+      "Model": "Logistic Regression",
+      "Threshold": 0.77,
+      "Accuracy": 0.9832,
+      "Precision (Fraud)": 0.84,
+      "Recall (Fraud)": 0.8077,
+      "F1 (Fraud)": 0.8235,
+      "PR-AUC": 0.9018,
+      "ROC-AUC": 0.991
+    },
+    {
+      "Model": "Linear SVM (SGD log-loss)",
+      "Threshold": 0.82,
+      "Accuracy": 0.9787,
+      "Precision (Fraud)": 0.7967,
+      "Recall (Fraud)": 0.7538,
+      "F1 (Fraud)": 0.7747,
+      "PR-AUC": 0.8676,
+      "ROC-AUC": 0.9882
+    },
+    {
+      "Model": "Random Forest",
+      "Threshold": 0.72,
+      "Accuracy": 0.9732,
+      "Precision (Fraud)": 0.9394,
+      "Recall (Fraud)": 0.4769,
+      "F1 (Fraud)": 0.6327,
+      "PR-AUC": 0.7692,
+      "ROC-AUC": 0.9727
+    }
+  ],
+  "ablation_study": [
+    {
+      "Modality Setting": "Structured Features Only",
+      "Input Dimensions": 36,
+      "Threshold": 0.78,
+      "Accuracy": 0.8952,
+      "Precision (Fraud)": 0.2234,
+      "Recall (Fraud)": 0.4692,
+      "F1-Score (Fraud)": 0.3027,
+      "PR-AUC": 0.2118,
+      "ROC-AUC": 0.8369
+    },
+    {
+      "Modality Setting": "Text Features Only (TF-IDF)",
+      "Input Dimensions": 10000,
+      "Threshold": 0.67,
+      "Accuracy": 0.9806,
+      "Precision (Fraud)": 0.8145,
+      "Recall (Fraud)": 0.7769,
+      "F1-Score (Fraud)": 0.7953,
+      "PR-AUC": 0.8895,
+      "ROC-AUC": 0.9864
+    },
+    {
+      "Modality Setting": "Combined (Structured + Text)",
+      "Input Dimensions": 10036,
+      "Threshold": 0.77,
+      "Accuracy": 0.9832,
+      "Precision (Fraud)": 0.84,
+      "Recall (Fraud)": 0.8077,
+      "F1-Score (Fraud)": 0.8235,
+      "PR-AUC": 0.9018,
+      "ROC-AUC": 0.991
+    }
+  ],
+  "false_positive_examples": [
+    {
+      "job_id": 6249,
+      "title": "Sales Representative",
+      "has_company_logo": 0,
+      "prob_fraud": 0.9333140847590348,
+      "excerpt": "Contact info:\u00a0Ignacio Crivaro\u00a0#EMAIL_2863189177166c69f5b3c844e1e66edb16dab86eb7340b935cf81c63efca4d9d# / #PHONE_402c9c440f9ecc050ec9e72b0192d536aed86a252d8258fb581efb87a4906872# ext. 4653Company Overv..."
+    },
+    {
+      "job_id": 8194,
+      "title": "Accounting Clerk $15/hr",
+      "has_company_logo": 0,
+      "prob_fraud": 0.9273715344326718,
+      "excerpt": "The Accounting Clerk will work in a team environment providing general clerical, accounting and office support. Primary duties will include but are not limited to: data entry (both numerical and alpha..."
+    },
+    {
+      "job_id": 6526,
+      "title": "Real Estate Attorney",
+      "has_company_logo": 0,
+      "prob_fraud": 0.8973314751364989,
+      "excerpt": "\u00a0Oakland County law firm seeks a Real Estate Attorney. The ideal candidate will have at least seven years of experience handling commercial real estate transactions. For immediate consideration, candi..."
+    }
+  ]
+}
