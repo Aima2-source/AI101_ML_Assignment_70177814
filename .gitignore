@@ -8,8 +8,8 @@ __pycache__/
 *$py.class
 
 # Large files and datasets (> 50 MB)
-data/
-*.csv
+data/*
+!data/README.md
 *.zip
 *.tar.gz
 *.pt
