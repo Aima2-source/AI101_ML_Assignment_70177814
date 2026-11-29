@@ -14,7 +14,7 @@
 | **Roll Number** | 70177814 |
 | **Section** | AI-101 Fall 2026 |
 | **GitHub Username** | Aima2-source |
-| **Repository URL** | [https://github.com/Aima2-source/ai101-ml-assignment-70177814](https://github.com/Aima2-source/ai101-ml-assignment-70177814) |
+| **Repository URL** | [https://github.com/Aima2-source/AI101_ML_Assignment_70177814](https://github.com/Aima2-source/AI101_ML_Assignment_70177814) |
 | **Bonus Attempted** | No (3 graded tasks attempted: 1 per pool) |
 
 ---
@@ -104,8 +104,8 @@ AI101-ML-Assignment-70177814/
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/Aima2-source/ai101-ml-assignment-70177814.git
-cd ai101-ml-assignment-70177814
+git clone https://github.com/Aima2-source/AI101_ML_Assignment_70177814.git
+cd AI101_ML_Assignment_70177814
 ```
 
 ### 2. Set Up Virtual Environment & Dependencies

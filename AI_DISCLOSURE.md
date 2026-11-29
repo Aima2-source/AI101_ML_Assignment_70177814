@@ -5,7 +5,7 @@
 **Student Name:** Aima Imran  
 **Roll Number:** 70177814  
 **Section:** Fall 2026 AI-101  
-**Repository:** [https://github.com/Aima2-source/ai101-ml-assignment-70177814](https://github.com/Aima2-source/ai101-ml-assignment-70177814)
+**Repository:** [https://github.com/Aima2-source/AI101_ML_Assignment_70177814](https://github.com/Aima2-source/AI101_ML_Assignment_70177814)
 
 ---
 
