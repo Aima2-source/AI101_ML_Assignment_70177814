@@ -1,0 +1,22 @@
+# Virtual environment
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Large files and datasets (> 50 MB)
+data/
+*.csv
+*.zip
+*.tar.gz
+*.pt
+*.pth
+*.h5
+*.pkl
+*.bin
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
