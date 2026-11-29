@@ -1,0 +1,167 @@
+{
+  "task_id": "A1",
+  "title": "Breast Cancer Diagnosis from Cell-Nucleus Measurements",
+  "total_samples": 569,
+  "features_count": 30,
+  "train_samples": 455,
+  "test_samples": 114,
+  "benign_count": 357,
+  "malignant_count": 212,
+  "test_metrics": [
+    {
+      "Model": "Logistic Regression",
+      "Accuracy": 0.9649,
+      "Precision": 0.975,
+      "Recall (Malignant)": 0.9286,
+      "F1-Score (Malignant)": 0.9512,
+      "ROC-AUC": 0.996,
+      "CV F1 (Mean \u00b1 Std)": "0.9640 \u00b1 0.0207"
+    },
+    {
+      "Model": "SVM (RBF)",
+      "Accuracy": 0.9737,
+      "Precision": 1.0,
+      "Recall (Malignant)": 0.9286,
+      "F1-Score (Malignant)": 0.963,
+      "ROC-AUC": 0.9927,
+      "CV F1 (Mean \u00b1 Std)": "0.9674 \u00b1 0.0114"
+    },
+    {
+      "Model": "Random Forest",
+      "Accuracy": 0.9737,
+      "Precision": 1.0,
+      "Recall (Malignant)": 0.9286,
+      "F1-Score (Malignant)": 0.963,
+      "ROC-AUC": 0.995,
+      "CV F1 (Mean \u00b1 Std)": "0.9553 \u00b1 0.0284"
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Accuracy": 0.9649,
+      "Precision": 1.0,
+      "Recall (Malignant)": 0.9048,
+      "F1-Score (Malignant)": 0.95,
+      "ROC-AUC": 0.9917,
+      "CV F1 (Mean \u00b1 Std)": "0.9582 \u00b1 0.0178"
+    }
+  ],
+  "best_params": {
+    "Logistic Regression": {
+      "clf__C": 1.0,
+      "clf__penalty": "l2",
+      "clf__solver": "lbfgs"
+    },
+    "SVM (RBF)": {
+      "clf__C": 10.0,
+      "clf__gamma": "scale"
+    },
+    "Random Forest": {
+      "clf__max_depth": 5,
+      "clf__min_samples_split": 2,
+      "clf__n_estimators": 100
+    },
+    "Gradient Boosting": {
+      "clf__learning_rate": 0.1,
+      "clf__max_depth": 2,
+      "clf__n_estimators": 150
+    }
+  },
+  "cv_scores": {
+    "Logistic Regression": "0.9640 \u00b1 0.0207",
+    "SVM (RBF)": "0.9674 \u00b1 0.0114",
+    "Random Forest": "0.9553 \u00b1 0.0284",
+    "Gradient Boosting": "0.9582 \u00b1 0.0178"
+  },
+  "threshold_study": {
+    "best_model": "Logistic Regression",
+    "default_threshold": 0.5,
+    "default_recall": 0.9286,
+    "default_precision": 0.975,
+    "target_threshold": 0.4877,
+    "target_recall": 0.9524,
+    "target_precision": 0.9756,
+    "precision_cost": -0.0006,
+    "precision_cost_percent": -0.06
+  },
+  "collinear_drop": {
+    "dropped_count": 10,
+    "dropped_features": [
+      "mean perimeter",
+      "mean area",
+      "mean concave points",
+      "perimeter error",
+      "area error",
+      "worst radius",
+      "worst texture",
+      "worst perimeter",
+      "worst area",
+      "worst concave points"
+    ],
+    "ablation_metrics": [
+      {
+        "Model": "Logistic Regression",
+        "Feature Set": "All Features (30)",
+        "Accuracy": 0.9649,
+        "Recall": 0.9286,
+        "F1-Score": 0.9512,
+        "ROC-AUC": 0.996
+      },
+      {
+        "Model": "Logistic Regression",
+        "Feature Set": "Collinear Removed (20)",
+        "Accuracy": 0.9737,
+        "Recall": 0.9286,
+        "F1-Score": 0.963,
+        "ROC-AUC": 0.9944
+      },
+      {
+        "Model": "SVM (RBF)",
+        "Feature Set": "All Features (30)",
+        "Accuracy": 0.9737,
+        "Recall": 0.9286,
+        "F1-Score": 0.963,
+        "ROC-AUC": 0.9927
+      },
+      {
+        "Model": "SVM (RBF)",
+        "Feature Set": "Collinear Removed (20)",
+        "Accuracy": 0.9737,
+        "Recall": 0.9524,
+        "F1-Score": 0.9639,
+        "ROC-AUC": 0.9911
+      },
+      {
+        "Model": "Random Forest",
+        "Feature Set": "All Features (30)",
+        "Accuracy": 0.9737,
+        "Recall": 0.9286,
+        "F1-Score": 0.963,
+        "ROC-AUC": 0.995
+      },
+      {
+        "Model": "Random Forest",
+        "Feature Set": "Collinear Removed (20)",
+        "Accuracy": 0.9386,
+        "Recall": 0.881,
+        "F1-Score": 0.9136,
+        "ROC-AUC": 0.9917
+      },
+      {
+        "Model": "Gradient Boosting",
+        "Feature Set": "All Features (30)",
+        "Accuracy": 0.9649,
+        "Recall": 0.9048,
+        "F1-Score": 0.95,
+        "ROC-AUC": 0.9917
+      },
+      {
+        "Model": "Gradient Boosting",
+        "Feature Set": "Collinear Removed (20)",
+        "Accuracy": 0.9561,
+        "Recall": 0.9048,
+        "F1-Score": 0.9383,
+        "ROC-AUC": 0.9911
+      }
+    ]
+  }
+}
