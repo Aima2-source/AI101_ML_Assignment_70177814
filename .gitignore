@@ -10,6 +10,9 @@ __pycache__/
 # Large files and datasets (> 50 MB)
 data/*
 !data/README.md
+*/data/*
+!*/data/README.md
+*.csv
 *.zip
 *.tar.gz
 *.pt
