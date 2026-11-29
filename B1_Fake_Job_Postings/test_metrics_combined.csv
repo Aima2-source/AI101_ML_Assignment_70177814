@@ -1,0 +1,4 @@
+Model,Threshold,Accuracy,Precision (Fraud),Recall (Fraud),F1 (Fraud),PR-AUC,ROC-AUC
+Logistic Regression,0.77,0.9832,0.84,0.8077,0.8235,0.9018,0.991
+Linear SVM (SGD log-loss),0.82,0.9787,0.7967,0.7538,0.7747,0.8676,0.9882
+Random Forest,0.72,0.9732,0.9394,0.4769,0.6327,0.7692,0.9727
